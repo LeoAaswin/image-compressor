@@ -26,7 +26,7 @@ export function ClearAllButton({ onConfirm, disabled, count }: ClearAllButtonPro
       <AlertDialogTrigger asChild>
         <Button variant="outline" size="sm" disabled={disabled}>
           <Trash2 className="w-4 h-4 mr-1.5" />
-          Clear All
+          Clear all
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
@@ -44,7 +44,7 @@ export function ClearAllButton({ onConfirm, disabled, count }: ClearAllButtonPro
             onClick={onConfirm}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
-            Clear All
+            Clear all
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

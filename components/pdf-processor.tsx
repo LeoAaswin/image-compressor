@@ -16,7 +16,7 @@ import JSZip from "jszip";
 interface PageImage { url: string; pageNum: number }
 
 export function PdfProcessor() {
-  // PDF → Images
+  // PDF → images
   const [pdfPages, setPdfPages] = useState<PageImage[]>([]);
   const [converting, setConverting] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -161,7 +161,7 @@ export function PdfProcessor() {
       a.href = URL.createObjectURL(blob);
       a.download = "images.pdf";
       a.click();
-      toast.success("PDF created and downloaded!");
+      toast.success("PDF created and downloaded");
     } catch (err) {
       toast.error("Failed to create PDF");
       console.error(err);
@@ -173,12 +173,12 @@ export function PdfProcessor() {
   return (
     <Tabs defaultValue="pdf-to-img">
       <TabsList className="mb-6">
-        <TabsTrigger value="pdf-to-img"><FileText className="w-4 h-4 mr-2" />PDF → Images</TabsTrigger>
+        <TabsTrigger value="pdf-to-img"><FileText className="w-4 h-4 mr-2" />PDF → images</TabsTrigger>
         <TabsTrigger value="img-to-pdf"><ImageIcon className="w-4 h-4 mr-2" />Images → PDF</TabsTrigger>
       </TabsList>
 
       <TabsContent value="pdf-to-img" className="space-y-6">
-        <div {...getPdfProps()} className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${isPdfDrag ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/30"}`}>
+        <div {...getPdfProps()} className={`border border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${isPdfDrag ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-foreground/40 hover:bg-muted/30"}`}>
           <input {...getPdfInput()} />
           <div className="flex flex-col items-center gap-3">
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
@@ -210,7 +210,7 @@ export function PdfProcessor() {
               <p className="text-sm font-medium">{pdfPages.length} page{pdfPages.length !== 1 ? "s" : ""} converted</p>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" onClick={() => setPdfPages([])}><Trash2 className="w-4 h-4 mr-1" />Clear</Button>
-                <Button size="sm" onClick={downloadAllPages}><Download className="w-4 h-4 mr-1" />Download All (ZIP)</Button>
+                <Button size="sm" onClick={downloadAllPages}><Download className="w-4 h-4 mr-1" />Download all (ZIP)</Button>
               </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -229,7 +229,7 @@ export function PdfProcessor() {
       </TabsContent>
 
       <TabsContent value="img-to-pdf" className="space-y-6">
-        <div {...getImgProps()} className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${isImgDrag ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/30"}`}>
+        <div {...getImgProps()} className={`border border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${isImgDrag ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-foreground/40 hover:bg-muted/30"}`}>
           <input {...getImgInput()} />
           <div className="flex flex-col items-center gap-3">
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
@@ -244,8 +244,8 @@ export function PdfProcessor() {
           <>
             <div className="flex gap-2 items-center flex-wrap">
               <Label className="text-sm mr-2">Page size:</Label>
-              <Button size="sm" variant={pdfFormat === "fit" ? "default" : "outline"} onClick={() => setPdfFormat("fit")}>Fit to image</Button>
-              <Button size="sm" variant={pdfFormat === "a4" ? "default" : "outline"} onClick={() => setPdfFormat("a4")}>A4 page</Button>
+              <Button size="sm" variant={pdfFormat === "fit" ? "selected" : "outline"} onClick={() => setPdfFormat("fit")}>Fit to image</Button>
+              <Button size="sm" variant={pdfFormat === "a4" ? "selected" : "outline"} onClick={() => setPdfFormat("a4")}>A4 page</Button>
             </div>
 
             <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
@@ -254,7 +254,7 @@ export function PdfProcessor() {
                   <div className="aspect-[3/4] rounded-lg overflow-hidden border border-border bg-checkerboard">
                     <img src={item.url} alt="" className="w-full h-full object-contain" />
                   </div>
-                  <div className="absolute -top-1 -left-1 bg-primary text-primary-foreground text-xs rounded-full w-5 h-5 flex items-center justify-center">{i + 1}</div>
+                  <div className="absolute -top-1 -left-1 bg-foreground text-background font-mono text-xs rounded-full w-5 h-5 flex items-center justify-center">{i + 1}</div>
                   <button onClick={() => setPdfImages((p) => p.filter((_, j) => j !== i))} className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground rounded-full w-5 h-5 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
                 </div>
               ))}

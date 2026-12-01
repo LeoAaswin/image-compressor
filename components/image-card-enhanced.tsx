@@ -105,13 +105,13 @@ export function ImageCardEnhanced({
 
   return (
     <div
-      className={`relative rounded-xl overflow-hidden border bg-card group hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 hover:-translate-y-1 ${
+      className={`relative rounded-xl overflow-hidden border bg-card group transition-colors duration-300 ${
         isSelected ? "ring-2 ring-primary border-primary/50" : ""
       }`}
     >
       {/* Selection checkbox */}
       {onToggleSelect && (
-        <div className="absolute top-3 left-3 z-30 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200">
+        <div className="absolute top-3 left-3 z-30 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-colors duration-200">
           <Checkbox
             checked={isSelected ?? false}
             onCheckedChange={() => onToggleSelect(image.id)}
@@ -124,7 +124,7 @@ export function ImageCardEnhanced({
       <Button
         variant="destructive"
         size="icon"
-        className="absolute top-3 right-3 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 z-30 h-8 w-8 shadow-lg"
+        className="absolute top-3 right-3 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-colors duration-200 z-30 h-8 w-8 shadow-lg"
         onClick={() => onRemove(image.id)}
       >
         <X className="h-4 w-4" />
@@ -195,7 +195,7 @@ export function ImageCardEnhanced({
               alt={image.originalFile.name}
               width={400}
               height={400}
-              className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+              className="object-cover w-full h-full transition-transform duration-300"
             />
 
             {/* Gradient overlay */}
@@ -258,7 +258,7 @@ export function ImageCardEnhanced({
           <div className="space-y-2 p-3 bg-green-50 dark:bg-green-950/30 rounded-lg border border-green-200 dark:border-green-800">
             <div className="flex items-center gap-2 text-xs">
               <CheckCircle className="h-3 w-3 text-green-600" />
-              <span className="font-medium text-green-800 dark:text-green-200">Compression Complete</span>
+              <span className="font-medium text-green-800 dark:text-green-200">Compression complete</span>
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="flex justify-between">
@@ -266,7 +266,7 @@ export function ImageCardEnhanced({
                 <span className="font-medium">{formatFileSize(image.processedSize)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Space Saved:</span>
+                <span className="text-muted-foreground">Space saved:</span>
                 <span className="font-medium text-green-600">{compressionRatio.toFixed(1)}%</span>
               </div>
             </div>
@@ -278,7 +278,7 @@ export function ImageCardEnhanced({
           <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-lg border border-red-200 dark:border-red-800">
             <div className="flex items-center gap-2 text-xs mb-1">
               <AlertCircle className="h-3 w-3 text-red-600" />
-              <span className="font-medium text-red-800 dark:text-red-200">Processing Failed</span>
+              <span className="font-medium text-red-800 dark:text-red-200">Processing failed</span>
             </div>
             <p className="text-xs text-red-700 dark:text-red-300">{image.error}</p>
             {onRetry && (

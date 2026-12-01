@@ -247,7 +247,7 @@ export function ImageResizer() {
       <div className="bg-card rounded-xl border p-5 space-y-5">
         {/* Mode */}
         <div className="space-y-2">
-          <Label className="text-sm font-semibold">Resize Mode</Label>
+          <Label className="text-sm font-semibold">Resize mode</Label>
           <div className="grid grid-cols-3 gap-2">
             {(["exact", "percent", "maxdim"] as ResizeMode[]).map((m) => (
               <button
@@ -255,11 +255,11 @@ export function ImageResizer() {
                 onClick={() => setMode(m)}
                 className={`py-2 px-2 sm:px-3 rounded-lg border text-xs sm:text-sm font-medium transition-colors leading-tight text-center ${
                   mode === m
-                    ? "bg-primary text-primary-foreground border-primary"
+                    ? "bg-secondary text-foreground border-foreground/30"
                     : "bg-muted/50 hover:bg-muted border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {m === "exact" ? "Exact Size" : m === "percent" ? "Percentage" : "Max Dimension"}
+                {m === "exact" ? "Exact size" : m === "percent" ? "Percentage" : "Max dimension"}
               </button>
             ))}
           </div>
@@ -318,7 +318,7 @@ export function ImageResizer() {
 
         {mode === "maxdim" && (
           <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Max Width or Height (px)</Label>
+            <Label className="text-xs text-muted-foreground">Max width or height (px)</Label>
             <Input
               type="number" min={1} value={maxDim}
               onChange={(e) => setMaxDim(Number(e.target.value))}
@@ -338,9 +338,9 @@ export function ImageResizer() {
             <span className="font-semibold">{images.length} image{images.length > 1 ? "s" : ""} ready</span>
             <div className="flex gap-2 shrink-0">
               <ClearAllButton onConfirm={clearAll} disabled={processing} count={images.length} />
-              <Button size="sm" onClick={processAll} disabled={processing} title="Resize & Download (Ctrl+Enter / ⌘+Enter)">
+              <Button size="sm" onClick={processAll} disabled={processing} title="Resize and download (Ctrl+Enter / ⌘+Enter)">
                 <Download className="w-4 h-4 mr-1.5" />
-                <span className="hidden sm:inline">{processing ? "Resizing..." : "Resize & Download"}</span>
+                <span className="hidden sm:inline">{processing ? "Resizing..." : "Resize and download"}</span>
                 <span className="sm:hidden">{processing ? "Resizing..." : "Resize"}</span>
               </Button>
             </div>

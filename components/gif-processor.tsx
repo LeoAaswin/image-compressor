@@ -128,7 +128,7 @@ export function GifProcessor() {
       const bytes = gif.bytesView();
       const blob = new Blob([new Uint8Array(bytes)], { type: "image/gif" });
       setGifUrl(URL.createObjectURL(blob));
-      toast.success("GIF created!");
+      toast.success("GIF created");
     } catch (err) {
       toast.error("Failed to create GIF");
       console.error(err);
@@ -165,11 +165,11 @@ export function GifProcessor() {
     <Tabs defaultValue="make">
       <TabsList className="mb-6">
         <TabsTrigger value="make"><Film className="w-4 h-4 mr-2" />Create GIF</TabsTrigger>
-        <TabsTrigger value="extract"><ImageIcon className="w-4 h-4 mr-2" />Extract Frames</TabsTrigger>
+        <TabsTrigger value="extract"><ImageIcon className="w-4 h-4 mr-2" />Extract frames</TabsTrigger>
       </TabsList>
 
       <TabsContent value="make" className="space-y-6">
-        <div {...getMakerProps()} className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${isMakerDrag ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/30"}`}>
+        <div {...getMakerProps()} className={`border border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${isMakerDrag ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-foreground/40 hover:bg-muted/30"}`}>
           <input {...getMakerInput()} />
           <div className="flex flex-col items-center gap-3">
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
@@ -197,7 +197,7 @@ export function GifProcessor() {
                   <div className="w-20 h-20 rounded-lg overflow-hidden border border-border">
                     <img src={frame.url} alt="" className="w-full h-full object-cover" />
                   </div>
-                  <div className="absolute -top-1 -left-1 bg-primary text-primary-foreground text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">{i + 1}</div>
+                  <div className="absolute -top-1 -left-1 bg-foreground text-background font-mono text-xs rounded-full w-5 h-5 flex items-center justify-center font-semibold">{i + 1}</div>
                   <div className="absolute inset-0 rounded-lg bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
                     {i > 0 && <button onClick={() => moveFrame(i, i - 1)} className="text-white text-xs bg-white/20 rounded px-1">←</button>}
                     {i < frames.length - 1 && <button onClick={() => moveFrame(i, i + 1)} className="text-white text-xs bg-white/20 rounded px-1">→</button>}
@@ -237,7 +237,7 @@ export function GifProcessor() {
       </TabsContent>
 
       <TabsContent value="extract" className="space-y-6">
-        <div {...getExtractProps()} className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${isExtractDrag ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/30"}`}>
+        <div {...getExtractProps()} className={`border border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${isExtractDrag ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-foreground/40 hover:bg-muted/30"}`}>
           <input {...getExtractInput()} />
           <div className="flex flex-col items-center gap-3">
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">

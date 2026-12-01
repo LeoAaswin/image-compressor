@@ -109,8 +109,8 @@ export function QrReader() {
     <div className="space-y-6">
       <div
         {...getRootProps()}
-        className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${
-          isDragActive ? "border-primary bg-primary/5 scale-[1.01]" : "border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/30"
+        className={`border border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${
+          isDragActive ? "border-primary bg-secondary" : "border-muted-foreground/25 hover:border-foreground/40 hover:bg-muted/30"
         }`}
       >
         <input {...getInputProps()} />
@@ -128,7 +128,7 @@ export function QrReader() {
       {results.length > 0 && (
         <div className="flex justify-between items-center">
           <p className="text-sm text-muted-foreground">{results.length} image{results.length !== 1 ? "s" : ""} processed</p>
-          <Button variant="outline" size="sm" onClick={clearAll}>Clear All</Button>
+          <Button variant="outline" size="sm" onClick={clearAll}>Clear all</Button>
         </div>
       )}
 

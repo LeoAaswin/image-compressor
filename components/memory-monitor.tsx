@@ -50,12 +50,12 @@ export function MemoryMonitor({
 
   return (
     <div className="space-y-4">
-      {/* Memory Status Card */}
-      <div className="bg-card/50 backdrop-blur-sm rounded-lg border p-4 space-y-4">
+      {/* Memory status Card */}
+      <div className="bg-card rounded-lg border p-4 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <MemoryStick className="w-5 h-5 text-muted-foreground" />
-            <h3 className="font-semibold">Memory Status</h3>
+            <h3 className="font-semibold">Memory status</h3>
             {getStatusIcon()}
           </div>
           <Badge 
@@ -110,7 +110,7 @@ export function MemoryMonitor({
         <Alert className="border-orange-200 bg-orange-50 dark:border-orange-800 dark:bg-orange-950">
           <AlertTriangle className="h-4 w-4 text-orange-600" />
           <AlertDescription className="text-orange-800 dark:text-orange-200">
-            <strong>High memory usage detected!</strong> Consider processing fewer images at once 
+            <strong>High memory usage.</strong> Consider processing fewer images at once 
             or clearing completed images to free up memory.
           </AlertDescription>
         </Alert>
@@ -122,7 +122,7 @@ export function MemoryMonitor({
           <div className="flex items-start gap-2">
             <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0" />
             <div className="text-sm text-blue-800 dark:text-blue-200">
-              <p className="font-medium mb-1">Memory Optimization Tips:</p>
+              <p className="font-medium mb-1">Memory tips:</p>
               <ul className="space-y-1 text-xs">
                 <li>• Process images in smaller batches</li>
                 <li>• Remove completed images to free memory</li>

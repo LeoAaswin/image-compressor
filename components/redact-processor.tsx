@@ -142,13 +142,13 @@ export function RedactProcessor() {
       const a = document.createElement("a");
       a.href = url; a.download = `redacted_${fileName}`; a.click();
       URL.revokeObjectURL(url);
-      toast.success("Downloaded!");
+      toast.success("Downloaded");
     }, "image/png");
   };
 
   if (!image) {
     return (
-      <div {...getRootProps()} className={`border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition-all ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/30"}`}>
+      <div {...getRootProps()} className={`border border-dashed rounded-xl p-10 text-center cursor-pointer transition-colors ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-foreground/40 hover:bg-muted/30"}`}>
         <input {...getInputProps()} />
         <div className="flex flex-col items-center gap-3">
           <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
@@ -167,17 +167,17 @@ export function RedactProcessor() {
       <div className="w-full lg:w-52 shrink-0 flex flex-col gap-5 lg:overflow-y-auto pr-0 lg:pr-1">
         {/* Mode */}
         <div>
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Redact mode</Label>
+          <Label className="text-xs text-muted-foreground mb-2 block">Redact mode</Label>
           <div className="flex flex-col gap-1.5">
             {(["blur", "pixelate", "black"] as RedactMode[]).map((m) => (
-              <Button key={m} size="sm" variant={mode === m ? "default" : "outline"} onClick={() => setMode(m)} className="capitalize justify-start">{m}</Button>
+              <Button key={m} size="sm" variant={mode === m ? "selected" : "outline"} onClick={() => setMode(m)} className="capitalize justify-start">{m}</Button>
             ))}
           </div>
         </div>
 
         {mode !== "black" && (
           <div>
-            <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Intensity: {intensity}</Label>
+            <Label className="text-xs text-muted-foreground mb-2 block">Intensity: {intensity}</Label>
             <Slider value={[intensity]} onValueChange={([v]) => setIntensity(v)} min={2} max={30} step={1} />
           </div>
         )}

@@ -85,7 +85,7 @@ ${androidIcons.map(icon =>
       <div className="flex items-center justify-between">
         <h4 className="text-sm font-medium flex items-center">
           <Palette className="h-4 w-4 mr-2" />
-          HTML Implementation Guide
+          HTML implementation guide
         </h4>
         <Button variant="outline" size="sm" onClick={() => copyToClipboard(htmlCode, 'all')}>
           {copiedSection === 'all' ? <Check className="h-4 w-4 mr-1" /> : <Copy className="h-4 w-4 mr-1" />}
@@ -112,7 +112,7 @@ ${androidIcons.map(icon =>
       )}
 
       <div className="text-xs text-muted-foreground bg-blue-50 dark:bg-blue-950 p-3 rounded">
-        <strong>💡 Tip:</strong> Place all favicon files in your website&apos;s root directory. Browsers automatically pick the right size for each context.
+        <strong>Tip:</strong> Place all favicon files in your website&apos;s root directory. Browsers automatically pick the right size for each context.
       </div>
     </div>
   );

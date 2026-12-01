@@ -32,7 +32,7 @@ function LayoutIcon({ cols, rows, active }: { cols: number; rows: number; active
       className="w-full aspect-square p-1"
     >
       {Array.from({ length: cols * rows }).map((_, i) => (
-        <div key={i} className={`rounded-[2px] ${active ? "bg-primary-foreground" : "bg-muted-foreground/50"}`} />
+        <div key={i} className={`rounded-[2px] ${active ? "bg-foreground" : "bg-muted-foreground/50"}`} />
       ))}
     </div>
   );
@@ -111,13 +111,13 @@ export function CollageProcessor() {
       a.href = URL.createObjectURL(blob);
       a.download = `collage_${layout.label}.png`;
       a.click();
-      toast.success("Collage downloaded!");
+      toast.success("Collage downloaded");
     }, "image/png");
   };
 
   if (images.length === 0) {
     return (
-      <div {...getRootProps()} className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/30"}`}>
+      <div {...getRootProps()} className={`border border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-foreground/40 hover:bg-muted/30"}`}>
         <input {...getInputProps()} />
         <div className="flex flex-col items-center gap-3">
           <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
@@ -135,7 +135,7 @@ export function CollageProcessor() {
       {/* ── Left control panel ── */}
       <div className="w-full lg:w-60 shrink-0 flex flex-col gap-4 lg:overflow-y-auto pr-0 lg:pr-1">
         {/* Compact add-more dropzone */}
-        <div {...getRootProps()} className={`border border-dashed rounded-lg px-3 py-2.5 flex items-center gap-2.5 cursor-pointer transition-all shrink-0 ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/30 hover:border-primary/50 hover:bg-muted/20"}`}>
+        <div {...getRootProps()} className={`border border-dashed rounded-lg px-3 py-2.5 flex items-center gap-2.5 cursor-pointer transition-colors shrink-0 ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/30 hover:border-foreground/40 hover:bg-muted/20"}`}>
           <input {...getInputProps()} />
           <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
             <Plus className="w-3.5 h-3.5 text-primary" />
@@ -146,7 +146,7 @@ export function CollageProcessor() {
         {/* Image strip */}
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Frames</span>
+            <span className="text-xs text-muted-foreground font-medium">Frames</span>
             <Badge variant="outline" className="text-[10px] px-1.5 py-0">{images.length} / {totalSlots} slots</Badge>
             {hasRepeat && (
               <span className="flex items-center gap-1 text-[10px] text-amber-600 dark:text-amber-400">
@@ -159,8 +159,8 @@ export function CollageProcessor() {
               <div key={item.id} className="relative w-12 h-12 rounded overflow-hidden border border-border group shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={item.url} alt="" className="w-full h-full object-cover" />
-                <div className="absolute top-0 left-0 bg-primary text-primary-foreground text-[9px] font-bold rounded-br px-1 leading-3.5">{i + 1}</div>
-                <button onClick={() => setImages((p) => p.filter((x) => x.id !== item.id))} className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-bold">✕</button>
+                <div className="absolute top-0 left-0 bg-foreground text-background text-[10px] font-medium rounded-br px-1 leading-3.5">{i + 1}</div>
+                <button onClick={() => setImages((p) => p.filter((x) => x.id !== item.id))} className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-semibold">✕</button>
               </div>
             ))}
           </div>
@@ -168,17 +168,17 @@ export function CollageProcessor() {
 
         {/* Layout picker */}
         <div>
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Layout</Label>
+          <Label className="text-xs text-muted-foreground mb-2 block">Layout</Label>
           <div className="grid grid-cols-4 gap-1.5">
             {LAYOUTS.map((l) => (
               <button
                 key={l.label}
                 onClick={() => setLayout(l)}
                 title={l.label}
-                className={`rounded-lg border-2 transition-all ${layout.label === l.label ? "border-primary bg-primary" : "border-border hover:border-primary/50 bg-muted/30"}`}
+                className={`rounded-lg border-2 transition-colors ${layout.label === l.label ? "border-foreground/30 bg-secondary" : "border-border hover:border-foreground/30 bg-muted/30"}`}
               >
                 <LayoutIcon cols={l.cols} rows={l.rows} active={layout.label === l.label} />
-                <span className={`block text-center text-[10px] pb-1 font-medium ${layout.label === l.label ? "text-primary-foreground" : "text-muted-foreground"}`}>{l.label}</span>
+                <span className={`block text-center text-[10px] pb-1 font-medium ${layout.label === l.label ? "text-foreground" : "text-muted-foreground"}`}>{l.label}</span>
               </button>
             ))}
           </div>
@@ -186,15 +186,15 @@ export function CollageProcessor() {
 
         {/* Sliders */}
         <div>
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Gap: {gap}px</Label>
+          <Label className="text-xs text-muted-foreground mb-2 block">Gap: {gap}px</Label>
           <Slider value={[gap]} onValueChange={([v]) => setGap(v)} min={0} max={40} step={2} />
         </div>
         <div>
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Cell size: {cellSize}px</Label>
+          <Label className="text-xs text-muted-foreground mb-2 block">Cell size: {cellSize}px</Label>
           <Slider value={[cellSize]} onValueChange={([v]) => setCellSize(v)} min={100} max={800} step={50} />
         </div>
         <div>
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Background</Label>
+          <Label className="text-xs text-muted-foreground mb-2 block">Background</Label>
           <div className="flex items-center gap-2">
             <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="w-9 h-9 rounded cursor-pointer border border-border" />
             <span className="text-sm text-muted-foreground font-mono">{bgColor}</span>

@@ -1,6 +1,5 @@
 "use client";
 
-import { Image as ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dropzone } from '@/components/dropzone';
 import { SizeSelector } from './SizeSelector';
@@ -36,17 +35,10 @@ export function ImageModePanel({
             disabled={processing || selectedSizes.length === 0}
             className="w-full"
           >
-            {processing ? 'Generating…' : `Generate ${selectedSizes.length} Favicons`}
+            {processing ? 'Generating…' : `Generate ${selectedSizes.length} favicons`}
           </Button>
         </div>
-      ) : (
-        <div className="flex items-center justify-center h-64 border-2 border-dashed rounded-lg">
-          <div className="text-center space-y-2">
-            <ImageIcon className="h-12 w-12 mx-auto text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">Upload an image to generate favicons</p>
-          </div>
-        </div>
-      )}
+      ) : null}
     </div>
   );
 }

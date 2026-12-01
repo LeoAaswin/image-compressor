@@ -23,7 +23,7 @@ export function FormatSelector({
 }: FormatSelectorProps) {
   return (
     <div className="space-y-2">
-      <Label>Output Format</Label>
+      <Label>Output format</Label>
       <Select value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger>
           <SelectValue />

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart } from "lucide-react";
+import { CookieSettingsButton } from "@/components/analytics-consent";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -27,16 +27,13 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative border-t border-border/50 bg-gradient-to-b from-transparent to-muted/50 mt-16 pt-16 shadow-[0_-15px_40px_-15px_rgba(0,0,0,0.1)] overflow-hidden">
-      {/* Decorative background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-24 bg-primary/10 blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <footer className="border-t mt-16 pt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-12">
           {/* Brand Section  (Spans 4 cols on large) */}
           <div className="md:col-span-12 lg:col-span-3 space-y-6">
             <Link href="/" className="flex items-center space-x-2 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center p-1.5 border border-primary/20 group-hover:border-primary/40 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center p-1.5 border">
                 <Image
                   src="/camera.png"
                   alt="OptiPix"
@@ -45,27 +42,25 @@ export function Footer() {
                   className="object-contain h-full w-full"
                 />
               </div>
-              <h1 className="text-2xl font-bold tracking-tight">
+              <span className="text-lg font-medium">
                 Opti<span className="text-primary">Pix</span>
-              </h1>
+              </span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Professional image compression, conversion, favicon generator and editor tool with advanced
-              memory management. All processed securely in your browser.
+              Free image tools for the web. Compression, conversion, editing and more, processed in your browser.
             </p>
           </div>
 
           {/* Tools Section 1 (Spans 3 cols) */}
           <div className="md:col-span-4 lg:col-span-3 lg:ml-8 space-y-4">
-            <h3 className="font-semibold text-foreground tracking-tight">Essential</h3>
+            <h3 className="text-sm font-medium text-foreground">Essential</h3>
             <ul className="space-y-3">
               {essentialTools.map((tool) => (
                 <li key={tool.href}>
                   <Link 
                     href={tool.href}
-                    className="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all inline-flex items-center group"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary/0 group-hover:bg-primary/50 mr-2 transition-colors"></span>
                     {tool.name}
                   </Link>
                 </li>
@@ -75,15 +70,14 @@ export function Footer() {
 
           {/* Tools Section 2 (Spans 3 cols) */}
           <div className="md:col-span-4 lg:col-span-3 space-y-4">
-            <h3 className="font-semibold text-foreground tracking-tight">Advanced</h3>
+            <h3 className="text-sm font-medium text-foreground">Advanced</h3>
             <ul className="space-y-3">
               {advancedTools.map((tool) => (
                 <li key={tool.href}>
                   <Link 
                     href={tool.href}
-                    className="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all inline-flex items-center group"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary/0 group-hover:bg-primary/50 mr-2 transition-colors"></span>
                     {tool.name}
                   </Link>
                 </li>
@@ -93,15 +87,14 @@ export function Footer() {
 
           {/* Resources Section (Spans 3 cols) */}
           <div className="md:col-span-4 lg:col-span-3 space-y-4">
-            <h3 className="font-semibold text-foreground tracking-tight">Legal & Links</h3>
+            <h3 className="text-sm font-medium text-foreground">Legal & Links</h3>
             <ul className="space-y-3">
               {resources.map((item) => (
                 <li key={item.href}>
                   <Link 
                     href={item.href}
-                    className="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all inline-flex items-center group"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary/0 group-hover:bg-primary/50 mr-2 transition-colors"></span>
                     {item.name}
                   </Link>
                 </li>
@@ -111,10 +104,11 @@ export function Footer() {
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-border/50 py-6 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-sm text-muted-foreground flex items-center">
-            © {currentYear} OptiPix. Crafted with <Heart className="w-3.5 h-3.5 text-red-500 mx-1.5 animate-pulse" /> for creators.
-          </p>
+        <div className="border-t py-6 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+            <p>© {currentYear} OptiPix</p>
+            <CookieSettingsButton className="transition-colors hover:text-foreground" />
+          </div>
           <div className="flex items-center space-x-2 text-sm text-muted-foreground">
             <p>Made for space and privacy</p>
           </div>

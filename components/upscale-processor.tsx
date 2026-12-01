@@ -120,7 +120,7 @@ export function UpscaleProcessor() {
       setProgress(Math.round(((i + 1) / pending.length) * 100));
     }
     setProcessing(false);
-    toast.success("Upscaling complete!");
+    toast.success("Upscaling complete");
   };
 
   const downloadOne = (item: UpscaleItem) => {
@@ -152,7 +152,7 @@ export function UpscaleProcessor() {
 
   return (
     <div className="space-y-6">
-      <div {...getRootProps()} className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/30"}`}>
+      <div {...getRootProps()} className={`border border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-foreground/40 hover:bg-muted/30"}`}>
         <input {...getInputProps()} />
         <div className="flex flex-col items-center gap-3">
           <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
@@ -170,7 +170,7 @@ export function UpscaleProcessor() {
               <Label className="text-sm mb-2 block">Scale factor</Label>
               <div className="flex gap-2">
                 {[2, 3, 4].map((f) => (
-                  <Button key={f} size="sm" variant={factor === f ? "default" : "outline"} onClick={() => setFactor(f)}>{f}×</Button>
+                  <Button key={f} size="sm" variant={factor === f ? "selected" : "outline"} onClick={() => setFactor(f)}>{f}×</Button>
                 ))}
               </div>
             </div>
@@ -181,7 +181,7 @@ export function UpscaleProcessor() {
             <div className="flex gap-2 ml-auto">
               <Button variant="outline" size="sm" onClick={() => setItems([])}><Trash2 className="w-4 h-4 mr-1" />Clear</Button>
               {items.some((i) => i.status === "done") && (
-                <Button variant="outline" size="sm" onClick={downloadAll}><Download className="w-4 h-4 mr-1" />Download All</Button>
+                <Button variant="outline" size="sm" onClick={downloadAll}><Download className="w-4 h-4 mr-1" />Download all</Button>
               )}
               <Button size="sm" onClick={processAll} disabled={processing}>
                 {processing ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Upscaling…</> : <><ZoomIn className="w-4 h-4 mr-1" />Upscale {factor}×</>}

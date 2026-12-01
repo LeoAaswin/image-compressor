@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { Menu, X, Home, Search, ChevronDown, Sparkles, Wrench, Settings } from 'lucide-react';
+import { Menu, X, Home, Search, ChevronDown } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
@@ -35,7 +35,6 @@ interface Tool {
 
 interface ToolCategory {
   name: string;
-  icon: React.ReactNode;
   description: string;
   tools: Tool[];
 }
@@ -56,7 +55,6 @@ export function Header() {
   const toolCategories: Record<string, ToolCategory> = useMemo(() => ({
     essential: {
       name: 'Essential',
-      icon: <Sparkles className="w-4 h-4" />,
       description: 'Most used tools',
       tools: [
         {
@@ -64,7 +62,7 @@ export function Header() {
           href: '/compress',
           description: 'Reduce file size',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
               <polyline points="3.27,6.96 12,12.01 20.73,6.96" />
               <line x1="12" y1="22.08" x2="12" y2="12" />
@@ -77,7 +75,7 @@ export function Header() {
           href: '/convert',
           description: 'Change formats',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
               <circle cx="12" cy="13" r="3" />
             </svg>
@@ -89,7 +87,7 @@ export function Header() {
           href: '/resize',
           description: 'Resize images',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
@@ -100,7 +98,6 @@ export function Header() {
     },
     advanced: {
       name: 'Advanced',
-      icon: <Wrench className="w-4 h-4" />,
       description: 'Professional tools',
       tools: [
         {
@@ -108,7 +105,7 @@ export function Header() {
           href: '/edit',
           description: 'Edit images',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
             </svg>
@@ -119,7 +116,7 @@ export function Header() {
           href: '/remove-background',
           description: 'Remove backgrounds',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
               <path d="M22 21H7" />
               <path d="m5 11 9 9" />
@@ -132,7 +129,7 @@ export function Header() {
           href: '/color-palette',
           description: 'Extract colors',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
               <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
               <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
@@ -145,7 +142,6 @@ export function Header() {
     },
     advanced2: {
       name: 'Create',
-      icon: <Wrench className="w-4 h-4" />,
       description: 'Creation tools',
       tools: [
         {
@@ -153,7 +149,7 @@ export function Header() {
           href: '/gif',
           description: 'Create & extract GIFs',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <rect x="2" y="2" width="20" height="20" rx="2" />
               <path d="M7 12h4M9 10v4" />
               <path d="M13 10v4M13 12h3" />
@@ -166,7 +162,7 @@ export function Header() {
           href: '/collage',
           description: 'Combine into grid',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <rect x="3" y="3" width="7" height="7" rx="1" />
               <rect x="14" y="3" width="7" height="7" rx="1" />
               <rect x="3" y="14" width="7" height="7" rx="1" />
@@ -179,7 +175,7 @@ export function Header() {
           href: '/pdf',
           description: 'Convert PDF & images',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
               <line x1="16" y1="13" x2="8" y2="13" />
@@ -193,7 +189,6 @@ export function Header() {
     },
     utilities: {
       name: 'Utilities',
-      icon: <Settings className="w-4 h-4" />,
       description: 'Helper tools',
       tools: [
         {
@@ -201,7 +196,7 @@ export function Header() {
           href: '/favicon-generator',
           description: 'Generate favicons',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
               <rect x="6" y="6" width="4" height="4" />
               <rect x="14" y="6" width="4" height="4" />
@@ -215,7 +210,7 @@ export function Header() {
           href: '/metadata',
           description: 'Strip EXIF data',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
           ),
@@ -225,7 +220,7 @@ export function Header() {
           href: '/watermark',
           description: 'Add watermarks',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               <path d="M8 11h8M8 15h5" />
             </svg>
@@ -236,7 +231,7 @@ export function Header() {
           href: '/qr-reader',
           description: 'Decode QR codes',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <rect x="3" y="3" width="5" height="5" />
               <rect x="16" y="3" width="5" height="5" />
               <rect x="3" y="16" width="5" height="5" />
@@ -252,7 +247,7 @@ export function Header() {
           href: '/upscale',
           description: 'Enlarge images',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <polyline points="15 3 21 3 21 9" />
               <polyline points="9 21 3 21 3 15" />
               <line x1="21" y1="3" x2="14" y2="10" />
@@ -265,7 +260,7 @@ export function Header() {
           href: '/redact',
           description: 'Blur & hide regions',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
               <line x1="1" y1="1" x2="23" y2="23" />
             </svg>
@@ -276,7 +271,7 @@ export function Header() {
           href: '/annotate',
           description: 'Draw & label images',
           icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
               <circle cx="5" cy="19" r="1" fill="currentColor" />
@@ -318,9 +313,9 @@ export function Header() {
               />
             </div>
             <div className="leading-tight ml-2">
-              <h1 className="text-xl font-bold tracking-tight">
+              <span className="text-xl font-semibold">
                 Opti<span className="text-primary">Pix</span>
-              </h1>
+              </span>
             </div>
           </Link>
 
@@ -382,22 +377,21 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={`flex items-center space-x-1 h-9 px-3 transition-all ${
+                  className={`flex items-center space-x-1 h-9 px-3 transition-colors ${
                     category.tools.some((tool) => pathname === tool.href)
-                      ? 'text-primary bg-primary/10'
+                      ? 'text-foreground bg-secondary'
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                   }`}
                 >
-                  {category.icon}
                   <span className="font-medium">{category.name}</span>
                   <ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180" />
                 </Button>
                 
                 {/* Hover Dropdown */}
-                <div className="absolute top-full left-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="absolute top-full left-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 z-50">
                   <div className="bg-background border rounded-lg shadow-lg w-56 py-2">
                     <div className="px-2 py-1.5">
-                      <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                      <div className="text-xs font-medium text-muted-foreground">
                         {category.description}
                       </div>
                     </div>
@@ -408,23 +402,18 @@ export function Header() {
                         <Link
                           key={tool.href}
                           href={tool.href}
-                          className={`flex items-center space-x-3 p-2 transition-all duration-200 cursor-pointer ${
-                            isActive ? 'text-primary bg-primary/5' : 'hover:bg-muted hover:text-foreground hover:translate-x-1'
+                          className={`flex items-center space-x-3 p-2 transition-colors duration-200 cursor-pointer ${
+                            isActive ? 'bg-secondary text-foreground' : 'hover:bg-muted hover:text-foreground'
                           }`}
                         >
                           <div className={`w-8 h-8 rounded-md flex items-center justify-center ${
-                            isActive ? 'bg-primary text-primary-foreground' : 'bg-muted'
+                            isActive ? 'bg-background text-foreground' : 'bg-muted text-muted-foreground'
                           }`}>
                             {tool.icon}
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center space-x-2">
                               <span className="font-medium">{tool.name}</span>
-                              {tool.popular && (
-                                <span className="px-1.5 py-0.5 text-xs bg-primary/10 text-primary rounded-full">
-                                  Popular
-                                </span>
-                              )}
                             </div>
                             <div className="text-xs text-muted-foreground">{tool.description}</div>
                           </div>
@@ -509,8 +498,7 @@ export function Header() {
                     {/* Quick Access - Popular Tools */}
                     <div>
                       <div className="flex items-center space-x-2 mb-4">
-                        <Sparkles className="w-4 h-4 text-primary" />
-                        <h3 className="font-semibold text-sm text-foreground">Popular Tools</h3>
+                        <h3 className="font-semibold text-sm text-foreground">Most used</h3>
                       </div>
                       <div className="grid grid-cols-2 gap-3">
                         {allTools.filter(tool => tool.popular).map((tool) => {
@@ -520,20 +508,20 @@ export function Header() {
                               key={tool.href}
                               href={tool.href}
                               onClick={() => setIsMenuOpen(false)}
-                              className={`flex flex-col items-center space-y-2 p-4 rounded-xl border transition-all ${
+                              className={`flex flex-col items-center space-y-2 p-4 rounded-xl border transition-colors ${
                                 isActive
-                                  ? 'bg-primary/10 border-primary/30 -translate-y-1'
-                                  : 'bg-card/50 border-border/50 hover:bg-card hover:-translate-y-0.5'
+                                  ? 'bg-secondary border-foreground/20'
+                                  : 'bg-card hover:border-foreground/20'
                               }`}
                             >
-                              <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all ${
-                                isActive ? 'bg-primary text-primary-foreground scale-110' : 'bg-muted'
+                              <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
+                                isActive ? 'bg-background text-foreground' : 'bg-muted text-muted-foreground'
                               }`}>
                                 {tool.icon}
                               </div>
                               <div className="text-center">
                                 <div className={`font-medium text-xs transition-colors ${
-                                  isActive ? 'text-primary' : 'text-foreground'
+                                  'text-foreground'
                                 }`}>
                                   {tool.name}
                                 </div>
@@ -551,7 +539,6 @@ export function Header() {
                     {Object.entries(toolCategories).map(([key, category]) => (
                       <div key={key}>
                         <div className="flex items-center space-x-2 mb-4">
-                          {category.icon}
                           <h3 className="font-semibold text-sm text-foreground">
                             {category.name}
                           </h3>
@@ -567,25 +554,22 @@ export function Header() {
                                 key={tool.href}
                                 href={tool.href}
                                 onClick={() => setIsMenuOpen(false)}
-                                className={`flex flex-col items-center space-y-2 p-4 rounded-xl border transition-all ${
+                                className={`flex flex-col items-center space-y-2 p-4 rounded-xl border transition-colors ${
                                   isActive
-                                    ? 'bg-primary/10 border-primary/30 -translate-y-1'
-                                    : 'bg-card/50 border-border/50 hover:bg-card hover:-translate-y-0.5'
+                                    ? 'bg-secondary border-foreground/20'
+                                    : 'bg-card hover:border-foreground/20'
                                 }`}
                               >
-                                <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all ${
-                                  isActive ? 'bg-primary text-primary-foreground scale-110' : 'bg-muted'
+                                <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
+                                  isActive ? 'bg-background text-foreground' : 'bg-muted text-muted-foreground'
                                 }`}>
                                   {tool.icon}
                                 </div>
                                 <div className="text-center">
                                   <div className={`font-medium text-xs transition-colors flex items-center justify-center space-x-1 ${
-                                    isActive ? 'text-primary' : 'text-foreground'
+                                    'text-foreground'
                                   }`}>
                                     <span>{tool.name}</span>
-                                    {tool.popular && (
-                                      <span className="w-2 h-2 rounded-full bg-primary"></span>
-                                    )}
                                   </div>
                                   <div className="text-xs text-muted-foreground mt-1 line-clamp-2">
                                     {tool.description}

@@ -69,7 +69,7 @@ export function ImageProcessorEditor() {
       }
       return prev.filter((img) => img.id !== id);
     });
-    toast.success("Image removed successfully!");
+    toast.success("Image removed successfully");
   }, []);
 
   const openEditor = useCallback((image: ProcessedImage) => {
@@ -107,7 +107,7 @@ export function ImageProcessorEditor() {
       );
 
       setEditingImage(null);
-      toast.success("Image edited and saved successfully!");
+      toast.success("Image edited and saved successfully");
 
       generateThumbnail(editedImage)
         .then((thumbnailUrl) => {
@@ -208,7 +208,7 @@ export function ImageProcessorEditor() {
         URL.revokeObjectURL(downloadUrl);
       }
 
-      toast.success("All images processed and downloaded!");
+      toast.success("All images processed and downloaded");
     } catch (error) {
       toast.error("Error processing images");
       console.error(error);
@@ -237,7 +237,7 @@ export function ImageProcessorEditor() {
       URL.revokeObjectURL(fileToDownload);
     }
 
-    toast.success("Image downloaded successfully!");
+    toast.success("Image downloaded successfully");
   }, []);
 
   const resetImageStatus = useCallback((id: string) => {
@@ -276,7 +276,7 @@ export function ImageProcessorEditor() {
                 className="flex items-center justify-center gap-2"
               >
                 <Download className="h-4 w-4" />
-                <span>{processing ? "Processing..." : "Download All"}</span>
+                <span>{processing ? "Processing..." : "Download all"}</span>
               </Button>
               <Button
                 onClick={clearAll}
@@ -284,7 +284,7 @@ export function ImageProcessorEditor() {
                 className="flex items-center justify-center gap-2"
               >
                 <Trash2 className="h-4 w-4" />
-                <span>Clear All</span>
+                <span>Clear all</span>
               </Button>
             </div>
           </div>

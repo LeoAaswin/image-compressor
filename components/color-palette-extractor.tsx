@@ -131,7 +131,7 @@ export function ColorPaletteExtractor() {
   const copyAllHex = useCallback(() => {
     const text = palette.map((c) => c.hex).join(", ");
     navigator.clipboard.writeText(text)
-      .then(() => toast.success("All hex values copied!"))
+      .then(() => toast.success("All hex values copied"))
       .catch(() => toast.error("Failed to copy"));
   }, [palette]);
 
@@ -141,7 +141,7 @@ export function ColorPaletteExtractor() {
       .join("\n");
     const text = `:root {\n${css}\n}`;
     navigator.clipboard.writeText(text)
-      .then(() => toast.success("CSS variables copied!"))
+      .then(() => toast.success("CSS variables copied"))
       .catch(() => toast.error("Failed to copy"));
   }, [palette]);
 
@@ -176,7 +176,7 @@ export function ColorPaletteExtractor() {
             {/* Image preview */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-sm">Source Image</h3>
+                <h3 className="font-semibold text-sm">Source image</h3>
                 <button
                   onClick={clearAll}
                   className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
@@ -202,7 +202,7 @@ export function ColorPaletteExtractor() {
             {/* Palette */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-sm">Extracted Palette</h3>
+                <h3 className="font-semibold text-sm">Extracted palette</h3>
                 <div className="flex items-center gap-2">
                   <label className="text-xs text-muted-foreground">Colors:</label>
                   <select
@@ -239,8 +239,8 @@ export function ColorPaletteExtractor() {
                       <button
                         key={color.hex}
                         onClick={() => copyHex(color.hex)}
-                        className="group rounded-xl overflow-hidden border hover:scale-[1.02] transition-transform"
-                        aria-label={copiedHex === color.hex ? 'Copied!' : `Copy ${color.hex}`}
+                        className="group rounded-xl overflow-hidden border transition-colors"
+                        aria-label={copiedHex === color.hex ? 'Copied' : `Copy ${color.hex}`}
                         title={`Click to copy ${color.hex}`}
                       >
                         <div
@@ -248,11 +248,11 @@ export function ColorPaletteExtractor() {
                           style={{ backgroundColor: color.hex }}
                         >
                           <span
-                            className="text-xs font-mono font-bold opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="text-xs font-mono font-semibold opacity-0 group-hover:opacity-100 transition-opacity"
                             style={{ color: textColor }}
                           >
                             {copiedHex === color.hex ? (
-                              <><Check className="w-4 h-4 inline mr-1" />Copied!</>
+                              <><Check className="w-4 h-4 inline mr-1" />Copied</>
                             ) : (
                               <><Copy className="w-4 h-4 inline mr-1" />Copy</>
                             )}
@@ -276,10 +276,10 @@ export function ColorPaletteExtractor() {
           {palette.length > 0 && (
             <div className="flex flex-wrap gap-2 pt-2 border-t">
               <Button variant="outline" size="sm" onClick={copyAllHex}>
-                <Copy className="w-4 h-4 mr-1.5" /> Copy All Hex
+                <Copy className="w-4 h-4 mr-1.5" /> Copy all hex
               </Button>
               <Button variant="outline" size="sm" onClick={copyAsCss}>
-                <Copy className="w-4 h-4 mr-1.5" /> Copy as CSS Variables
+                <Copy className="w-4 h-4 mr-1.5" /> Copy as CSS variables
               </Button>
               <Button variant="outline" size="sm" onClick={downloadPalette}>
                 <Download className="w-4 h-4 mr-1.5" /> Download JSON

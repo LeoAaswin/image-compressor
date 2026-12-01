@@ -1,19 +1,25 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
-import Script from 'next/script';
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { AnalyticsConsent } from '@/components/analytics-consent';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
 import { JsonLd } from '@/components/json-ld';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
-import { SimpleCounterDisplay } from '@/components/simple-counter-display';
 
-const poppins = Poppins({
+const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  variable: '--font-poppins',
+  variable: '--font-sans',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700', '800']
+  weight: ['400', '500', '600', '700']
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+  weight: ['400', '500']
 });
 
 export const metadata: Metadata = {
@@ -36,7 +42,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'OptiPix - Ultimate Image Optimization Tool',
-    description: 'Compress, convert, and edit images locally in your browser. No file upload limits, privacy-first processing.',
+    description: 'Compress, convert, and edit images locally in your browser. No uploads, no sign-up.',
     url: process.env.NEXT_PUBLIC_BASE_URL || 'https://optipix.dhakalasmin.com.np',
     siteName: 'OptiPix',
     images: [
@@ -85,57 +91,28 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <Script
-          id="gtm-script"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TMC56XQ6');`
-          }}
-        />
-      </head>
-      <body className={`${poppins.variable} font-sans antialiased`}>
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-TMC56XQ6"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
+      <body className={`${plexSans.variable} ${plexMono.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <Script
-            src="https://www.googletagmanager.com/gtag/js?id=G-YVS6XZS3FF"
-            strategy="afterInteractive"
-          />
-          <Script id="google-analytics" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-YVS6XZS3FF');
-            `}
-          </Script>
-          <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+          <div className="min-h-screen bg-background">
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
+            >
+              Skip to content
+            </a>
             <Header />
-            <main className="flex-1">
+            <main id="main" className="flex-1">
               {children}
             </main>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-              <SimpleCounterDisplay />
-            </div>
             <Footer />
           </div>
           <Toaster />
+          <AnalyticsConsent />
           <JsonLd />
         </ThemeProvider>
       </body>

@@ -272,13 +272,6 @@ export function CompressionProcessorOptimized() {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      <div className="space-y-1">
-        <h2 className="text-lg sm:text-xl font-semibold">Image Compression</h2>
-        <p className="text-sm text-muted-foreground">
-          Compress your images while maintaining quality. Supports batch processing with memory management.
-        </p>
-      </div>
-
       <Dropzone onDrop={onDrop} />
 
       {images.length > 0 && (
@@ -313,15 +306,15 @@ export function CompressionProcessorOptimized() {
           {/* Compression Stats */}
           <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
             <div className="flex flex-col gap-0.5">
-              <span className="text-muted-foreground">Original Size</span>
+              <span className="text-muted-foreground">Original size</span>
               <span className="font-medium">{formatFileSize(totalOriginalSize)}</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-muted-foreground">Compressed Size</span>
+              <span className="text-muted-foreground">Compressed size</span>
               <span className="font-medium">{formatFileSize(totalProcessedSize)}</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-muted-foreground">Space Saved</span>
+              <span className="text-muted-foreground">Space saved</span>
               <span className="font-medium text-green-600">{compressionRatio.toFixed(1)}%</span>
             </div>
             <div className="flex flex-col gap-0.5">
@@ -331,7 +324,7 @@ export function CompressionProcessorOptimized() {
           </div>
 
           <div className="space-y-2">
-            <Label>Compression Quality ({quality}%)</Label>
+            <Label>Compression quality ({quality}%)</Label>
             <Slider
               value={[quality]}
               onValueChange={(value) => setQuality(value[0])}
@@ -361,7 +354,7 @@ export function CompressionProcessorOptimized() {
               disabled={processing || pendingCount === 0}
               size="sm"
               className="shrink-0"
-              title="Compress & Download (Ctrl+Enter / ⌘+Enter)"
+              title="Compress and download (Ctrl+Enter / ⌘+Enter)"
             >
               {processing ? (
                 <span className="truncate max-w-[160px] sm:max-w-none">
@@ -371,7 +364,7 @@ export function CompressionProcessorOptimized() {
                 <>
                   <Download className="w-4 h-4 mr-2 shrink-0" />
                   <span className="hidden sm:inline">
-                    {selectedIds.size > 0 ? `Compress Selected (${selectedIds.size})` : pendingCount < images.length ? 'Compress Remaining' : 'Compress & Download'}
+                    {selectedIds.size > 0 ? `Compress Selected (${selectedIds.size})` : pendingCount < images.length ? 'Compress Remaining' : 'Compress and download'}
                   </span>
                   <span className="sm:hidden">
                     {selectedIds.size > 0 ? `Compress (${selectedIds.size})` : 'Compress'}

@@ -153,13 +153,13 @@ export function AnnotateProcessor() {
       if (!blob) return;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = `annotated_${fileName}`; a.click();
-      toast.success("Downloaded!");
+      toast.success("Downloaded");
     }, "image/png");
   };
 
   if (!image) {
     return (
-      <div {...getRootProps()} className={`border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition-all ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/30"}`}>
+      <div {...getRootProps()} className={`border border-dashed rounded-xl p-10 text-center cursor-pointer transition-colors ${isDragActive ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-foreground/40 hover:bg-muted/30"}`}>
         <input {...getInputProps()} />
         <div className="flex flex-col items-center gap-3">
           <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
@@ -178,13 +178,13 @@ export function AnnotateProcessor() {
       <div className="w-full lg:w-52 shrink-0 flex flex-col gap-5 lg:overflow-y-auto pr-0 lg:pr-1">
         {/* Tool picker */}
         <div>
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Tool</Label>
+          <Label className="text-xs text-muted-foreground mb-2 block">Tool</Label>
           <div className="grid grid-cols-3 gap-1.5">
             {TOOLS.map((t) => (
               <button
                 key={t.id}
                 onClick={() => { setTool(t.id); cancelText(); }}
-                className={`flex flex-col items-center gap-1 py-2 rounded-lg border text-xs font-medium transition-all ${tool === t.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/50 text-muted-foreground hover:text-foreground"}`}
+                className={`flex flex-col items-center gap-1 py-2 rounded-lg border text-xs font-medium transition-colors ${tool === t.id ? "border-foreground/30 bg-secondary text-foreground" : "border-border hover:border-foreground/40 text-muted-foreground hover:text-foreground"}`}
               >
                 {t.icon}
                 {t.label}
@@ -195,7 +195,7 @@ export function AnnotateProcessor() {
 
         {/* Color + stroke */}
         <div>
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Color</Label>
+          <Label className="text-xs text-muted-foreground mb-2 block">Color</Label>
           <div className="flex items-center gap-2">
             <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-9 h-9 rounded cursor-pointer border border-border" />
             <span className="text-sm font-mono text-muted-foreground">{color}</span>
@@ -203,13 +203,13 @@ export function AnnotateProcessor() {
         </div>
 
         <div>
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Stroke: {strokeWidth}px</Label>
+          <Label className="text-xs text-muted-foreground mb-2 block">Stroke: {strokeWidth}px</Label>
           <Slider value={[strokeWidth]} onValueChange={([v]) => setStrokeWidth(v)} min={1} max={20} step={1} />
         </div>
 
         {tool === "text" && (
           <div>
-            <Label className="text-xs uppercase tracking-wider text-muted-foreground mb-2 block">Font size: {fontSize}px</Label>
+            <Label className="text-xs text-muted-foreground mb-2 block">Font size: {fontSize}px</Label>
             <Slider value={[fontSize]} onValueChange={([v]) => setFontSize(v)} min={12} max={72} step={2} />
           </div>
         )}

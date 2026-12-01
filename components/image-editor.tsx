@@ -553,10 +553,10 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
         a.href = url; a.download = file.name;
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 5000);
-        toast.success('Image downloaded!');
+        toast.success('Image downloaded');
       } else {
         onSave(file);
-        toast.success('Changes saved!');
+        toast.success('Changes saved');
       }
     } catch {
       toast.error('Failed to process image');
@@ -727,7 +727,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
           {activeMobileTab === 'crop' && (
             <div className="px-4 pt-3 pb-2 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-white/50 text-[10px] font-semibold uppercase tracking-widest">Aspect Ratio</span>
+                <span className="text-white/50 text-xs font-medium">Aspect ratio</span>
                 <span className="text-primary text-xs font-medium">{activeAspect}</span>
               </div>
               <div className="flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
@@ -771,7 +771,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
           {/* ROTATE TAB STRIP */}
           {activeMobileTab === 'rotate' && (
             <div className="px-4 pt-3 pb-2 space-y-3">
-              <span className="text-white/50 text-[10px] font-semibold uppercase tracking-widest">Rotate & Flip</span>
+              <span className="text-white/50 text-xs font-medium">Rotate and flip</span>
               <div className="grid grid-cols-4 gap-2">
                 {[
                   { label: '−90°', icon: <RotateCcw className="w-4 h-4" />, action: () => rotateBy(-90) },
@@ -804,7 +804,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
           {activeMobileTab === 'adjust' && (
             <div className="px-4 pt-3 pb-2 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-white/50 text-[10px] font-semibold uppercase tracking-widest">Adjustments</span>
+                <span className="text-white/50 text-xs font-medium">Adjustments</span>
                 {hasAdjustments && (
                   <button
                     onClick={() => { setBrightness(0); setContrast(0); setSaturation(0); }}
@@ -843,7 +843,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
           {activeMobileTab === 'export' && (
             <div className="px-4 pt-3 pb-2 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-white/50 text-[10px] font-semibold uppercase tracking-widest">Export</span>
+                <span className="text-white/50 text-xs font-medium">Export</span>
                 {cropNaturalDims && (
                   <span className="text-zinc-500 text-[10px] font-mono">{cropNaturalDims.w} × {cropNaturalDims.h} px</span>
                 )}
@@ -1014,7 +1014,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
             {/* ── CROP TAB ── */}
             <TabsContent value="crop" className="flex-1 overflow-y-auto p-4 space-y-5 mt-0">
               <section className="space-y-2.5">
-                <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">Rotate & Flip</p>
+                <p className="text-xs font-medium text-zinc-400">Rotate and flip</p>
                 <div className="grid grid-cols-2 gap-2">
                   <Button variant="outline" size="sm" onClick={() => rotateBy(-90)} disabled={rotating}
                     className="bg-zinc-800 border-zinc-700 text-zinc-200 hover:bg-zinc-700 hover:text-white">
@@ -1024,19 +1024,19 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
                     className="bg-zinc-800 border-zinc-700 text-zinc-200 hover:bg-zinc-700 hover:text-white">
                     {rotating ? <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" /> : <RotateCw className="w-3.5 h-3.5 mr-1" />} +90°
                   </Button>
-                  <Button size="sm" onClick={() => { pushHistory(); setFlipH(p => !p); }} variant={flipH ? 'default' : 'outline'}
-                    className={flipH ? '' : 'bg-zinc-800 border-zinc-700 text-zinc-200 hover:bg-zinc-700 hover:text-white'}>
+                  <Button size="sm" onClick={() => { pushHistory(); setFlipH(p => !p); }} variant="outline"
+                    className={flipH ? 'bg-zinc-100 border-zinc-100 text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900' : 'bg-zinc-800 border-zinc-700 text-zinc-200 hover:bg-zinc-700 hover:text-white'}>
                     <FlipHorizontal className="w-3.5 h-3.5 mr-1" /> Flip H
                   </Button>
-                  <Button size="sm" onClick={() => { pushHistory(); setFlipV(p => !p); }} variant={flipV ? 'default' : 'outline'}
-                    className={flipV ? '' : 'bg-zinc-800 border-zinc-700 text-zinc-200 hover:bg-zinc-700 hover:text-white'}>
+                  <Button size="sm" onClick={() => { pushHistory(); setFlipV(p => !p); }} variant="outline"
+                    className={flipV ? 'bg-zinc-100 border-zinc-100 text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900' : 'bg-zinc-800 border-zinc-700 text-zinc-200 hover:bg-zinc-700 hover:text-white'}>
                     <FlipVertical className="w-3.5 h-3.5 mr-1" /> Flip V
                   </Button>
                 </div>
               </section>
 
               <section className="space-y-2.5">
-                <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">Aspect Ratio</p>
+                <p className="text-xs font-medium text-zinc-400">Aspect ratio</p>
                 <div className="grid grid-cols-4 gap-1.5">
                   {ASPECT_PRESETS.map(p => (
                     <button key={p.label} onClick={() => handleAspectPreset(p)} aria-pressed={activeAspect === p.label}
@@ -1056,7 +1056,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
               </section>
 
               <section className="space-y-2.5">
-                <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">Social Presets</p>
+                <p className="text-xs font-medium text-zinc-400">Social presets</p>
                 <div className="grid grid-cols-1 gap-1">
                   {SOCIAL_PRESETS.map(p => (
                     <button key={p.label} onClick={() => handleSocialPreset(p)}
@@ -1100,7 +1100,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
                 <Button variant="ghost" size="sm"
                   onClick={() => { setBrightness(0); setContrast(0); setSaturation(0); }}
                   className="w-full text-zinc-400 hover:text-white hover:bg-zinc-800">
-                  <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Reset All Adjustments
+                  <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Reset all adjustments
                 </Button>
               )}
             </TabsContent>
@@ -1108,7 +1108,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
             {/* ── EXPORT TAB ── */}
             <TabsContent value="export" className="flex-1 overflow-y-auto p-4 space-y-5 mt-0">
               <section className="space-y-2">
-                <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">Format</p>
+                <p className="text-xs font-medium text-zinc-400">Format</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(['jpeg', 'png', 'webp'] as OutputFormat[]).map(fmt => (
                     <button key={fmt} onClick={() => setOutputFormat(fmt)} aria-pressed={outputFormat === fmt}
@@ -1129,7 +1129,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
               {outputFormat !== 'png' && (
                 <section className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">Quality</p>
+                    <p className="text-xs font-medium text-zinc-400">Quality</p>
                     <span className="text-xs font-mono text-zinc-300">{outputQuality}%</span>
                   </div>
                   <Slider value={[outputQuality]} onValueChange={([v]) => setOutputQuality(v)}
@@ -1138,7 +1138,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
               )}
 
               <section className="space-y-2">
-                <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">Custom Output Size</p>
+                <p className="text-xs font-medium text-zinc-400">Custom output size</p>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
                     <Label className="text-[10px] text-zinc-500">Width (px)</Label>
@@ -1163,7 +1163,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
 
               {cropNaturalDims && (
                 <div className="bg-zinc-800 rounded-md p-3 space-y-1">
-                  <p className="text-[10px] text-zinc-500 uppercase tracking-wider">Output Preview</p>
+                  <p className="text-[10px] text-zinc-500">Output preview</p>
                   <p className="text-sm font-mono text-zinc-200">{cropNaturalDims.w} × {cropNaturalDims.h} px</p>
                   <p className="text-[10px] text-zinc-500">
                     {outputFormat.toUpperCase()}{outputFormat !== 'png' && ` · ${outputQuality}% quality`}
@@ -1177,7 +1177,7 @@ export function ImageEditor({ image, onSave, onClose }: ImageEditorProps) {
           <div className="p-3 border-t border-white/10 space-y-2 shrink-0 bg-zinc-900">
             <Button variant="ghost" size="sm" onClick={resetAll}
               className="w-full text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800 text-xs">
-              <RefreshCw className="w-3 h-3 mr-1.5" /> Reset All
+              <RefreshCw className="w-3 h-3 mr-1.5" /> Reset all
             </Button>
             <div className="grid grid-cols-2 gap-2">
               <Button onClick={() => handleSave(false)} disabled={saving || !completedCrop} className="text-sm">

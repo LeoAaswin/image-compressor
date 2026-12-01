@@ -36,13 +36,6 @@ export function FaviconGenerator() {
 
   return (
     <div className="space-y-6">
-      <div className="text-center space-y-1">
-        <h3 className="text-lg font-semibold">Favicon Generator</h3>
-        <p className="text-sm text-muted-foreground">
-          Generate favicons from images or text with customizable colors and styles
-        </p>
-      </div>
-
       <ModeSelector mode={mode} onChange={setMode} />
 
       {mode === 'image' ? (

@@ -20,7 +20,7 @@ export function SizeSelector({ selectedSizes, onChange, idPrefix = 'size' }: Siz
 
   return (
     <div className="space-y-2">
-      <Label className="text-sm font-medium">Select Sizes</Label>
+      <Label className="text-sm font-medium">Select sizes</Label>
       <div className="mt-2 space-y-2 max-h-48 overflow-y-auto">
         {FAVICON_SIZES.map((size) => (
           <div key={size.size} className="flex items-center space-x-2">

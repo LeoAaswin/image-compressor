@@ -64,8 +64,8 @@ function AnimatedCounter({ value, duration = 1500 }: { value: number; duration?:
   return (
     <span className="relative inline-block">
       <span 
-        className={`transition-all duration-300 ease-out ${
-          isAnimating ? 'scale-105 text-primary' : 'scale-100'
+        className={`transition-[transform,opacity] duration-300 ease-out ${
+          ''
         }`}
       >
         {formatNumber(displayValue || 0)}
@@ -118,8 +118,8 @@ function AnimatedFileSize({ value, duration = 1500 }: { value: number; duration?
   return (
     <span className="relative inline-block">
       <span 
-        className={`transition-all duration-300 ease-out ${
-          isAnimating ? 'scale-105 text-primary' : 'scale-100'
+        className={`transition-[transform,opacity] duration-300 ease-out ${
+          ''
         }`}
       >
         {formatFileSize(displayValue || 0)}
@@ -162,31 +162,20 @@ export function SimpleCounterDisplay() {
 
   if (!mounted) {
     return (
-      <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-6 text-center">
-        <div className="animate-pulse">
-          <div className="h-6 bg-muted rounded w-64 mx-auto mb-2"></div>
-          <div className="h-4 bg-muted rounded w-48 mx-auto"></div>
-        </div>
+      <div className="p-6" aria-hidden>
+        <div className="h-9 w-28 rounded bg-muted" />
+        <div className="mt-2 h-5 w-40 rounded bg-muted" />
       </div>
     );
   }
 
   return (
-    <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-6 text-center border">
-      <div className="space-y-2">
-        <h3 className="text-lg font-semibold text-foreground">
-          We&apos;ve already processed{' '}
-          <span className="text-primary font-bold">
-            <AnimatedCounter value={counts.totalFiles} />
-          </span>{' '}
-          files
-        </h3>
-        <p className="text-muted-foreground">
-          with a total size of{' '}
-          <span className="font-medium text-primary">
-            <AnimatedFileSize value={counts.totalSizeBytes} />
-          </span>
-        </p>
+    <div className="p-6">
+      <div className="text-3xl font-medium tabular-nums">
+        <AnimatedCounter value={counts.totalFiles} />
+      </div>
+      <div className="mt-2 text-sm text-muted-foreground">
+        Files processed so far, <span className="tabular-nums"><AnimatedFileSize value={counts.totalSizeBytes} /></span> in total
       </div>
     </div>
   );

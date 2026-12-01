@@ -27,10 +27,10 @@ export function TextModePanel({
 }: TextModePanelProps) {
   return (
     <div className="space-y-5">
-      {/* Text + Font Size */}
+      {/* Text + Font size */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <Label className="text-sm font-medium">Favicon Text</Label>
+          <Label className="text-sm font-medium">Favicon text</Label>
           <div className="flex items-center space-x-2 mt-2">
             <Input
               value={settings.faviconText}
@@ -63,7 +63,7 @@ export function TextModePanel({
               <Button
                 key={preset}
                 type="button"
-                variant={settings.faviconText === preset ? 'default' : 'outline'}
+                variant={settings.faviconText === preset ? 'selected' : 'outline'}
                 size="sm"
                 onClick={() => onSettingChange('faviconText', preset)}
                 className="h-6 px-2 text-xs"
@@ -74,7 +74,7 @@ export function TextModePanel({
           </div>
         </div>
         <div>
-          <Label className="text-sm font-medium">Font Size</Label>
+          <Label className="text-sm font-medium">Font size</Label>
           <div className="flex items-center space-x-2 mt-2">
             <Input
               type="range"
@@ -108,7 +108,7 @@ export function TextModePanel({
               <Button
                 key={preset.label}
                 type="button"
-                variant={settings.fontSize === preset.value ? 'default' : 'outline'}
+                variant={settings.fontSize === preset.value ? 'selected' : 'outline'}
                 size="sm"
                 onClick={() => onSettingChange('fontSize', preset.value)}
                 className="h-6 px-2 text-xs"
@@ -120,9 +120,9 @@ export function TextModePanel({
         </div>
       </div>
 
-      {/* Font Family */}
+      {/* Font family */}
       <div>
-        <Label className="text-sm font-medium">Font Family</Label>
+        <Label className="text-sm font-medium">Font family</Label>
         <select
           value={settings.fontFamily}
           onChange={(e) => onSettingChange('fontFamily', e.target.value)}
@@ -136,14 +136,14 @@ export function TextModePanel({
 
       {/* Colors */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <ColorPicker label="Text Color" value={settings.textColor} onChange={(v) => onSettingChange('textColor', v)} />
-        <ColorPicker label="Background Color" value={settings.backgroundColor} onChange={(v) => onSettingChange('backgroundColor', v)} />
-        <ColorPicker label="Border Color" value={settings.borderColor} onChange={(v) => onSettingChange('borderColor', v)} />
+        <ColorPicker label="Text color" value={settings.textColor} onChange={(v) => onSettingChange('textColor', v)} />
+        <ColorPicker label="Background color" value={settings.backgroundColor} onChange={(v) => onSettingChange('backgroundColor', v)} />
+        <ColorPicker label="Border color" value={settings.borderColor} onChange={(v) => onSettingChange('borderColor', v)} />
       </div>
 
-      {/* Border Width */}
+      {/* Border width */}
       <SliderControl
-        label="Border Width"
+        label="Border width"
         value={settings.borderWidth}
         min={0}
         max={10}
@@ -156,18 +156,18 @@ export function TextModePanel({
         ]}
       />
 
-      {/* Border Radius */}
+      {/* Border radius */}
       <SliderControl
-        label="Border Radius"
+        label="Border radius"
         value={settings.borderRadius}
         min={0}
         max={50}
         onChange={(v) => onSettingChange('borderRadius', v)}
         presets={[
           { label: 'Square', value: 0 },
-          { label: 'Slightly Rounded', value: 10 },
+          { label: 'Slightly rounded', value: 10 },
           { label: 'Rounded', value: 25 },
-          { label: 'Very Rounded', value: 40 },
+          { label: 'Very rounded', value: 40 },
           { label: 'Circle', value: 50 },
         ]}
         unit="%"

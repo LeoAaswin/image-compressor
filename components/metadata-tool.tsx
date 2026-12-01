@@ -167,7 +167,7 @@ function ExifSection({ title, icon, children }: { title: string; icon: React.Rea
     <div className="space-y-1">
       <div className="flex items-center gap-1.5 pb-1">
         <span className="text-muted-foreground">{icon}</span>
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</p>
+        <p className="text-xs font-semibold text-muted-foreground">{title}</p>
       </div>
       {children}
     </div>
@@ -245,7 +245,7 @@ export function MetadataTool() {
       }
     }
     setProcessing(false);
-    toast.success("Metadata stripped from all images!");
+    toast.success("Metadata stripped from all images");
   }, []);
 
   useShortcut(stripAll, processing || images.length === 0 || images.every((i) => i.strippedStatus === "done"));
@@ -282,7 +282,7 @@ export function MetadataTool() {
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
-    toast.success("Downloaded clean images!");
+    toast.success("Downloaded clean images");
   }, []);
 
   const allStripped = images.length > 0 && images.every((i) => i.strippedStatus === "done");
@@ -298,13 +298,13 @@ export function MetadataTool() {
             <span className="font-semibold">{images.length} image{images.length > 1 ? "s" : ""}</span>
             <div className="flex flex-wrap gap-2">
               <ClearAllButton onConfirm={clearAll} disabled={processing} count={images.length} />
-              <Button size="sm" onClick={stripAll} disabled={processing || allStripped} className="gap-1.5" title="Strip All Metadata (Ctrl+Enter / ⌘+Enter)">
+              <Button size="sm" onClick={stripAll} disabled={processing || allStripped} className="gap-1.5" title="Strip all metadata (Ctrl+Enter / ⌘+Enter)">
                 <Shield className="w-4 h-4" />
-                {processing ? "Stripping…" : allStripped ? "All Stripped" : "Strip All Metadata"}
+                {processing ? "Stripping…" : allStripped ? "All Stripped" : "Strip all metadata"}
               </Button>
               {allStripped && (
                 <Button size="sm" variant="secondary" onClick={downloadStripped} className="gap-1.5">
-                  <Download className="w-4 h-4" /> Download Clean
+                  <Download className="w-4 h-4" /> Download clean
                 </Button>
               )}
             </div>

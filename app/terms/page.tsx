@@ -1,6 +1,4 @@
 import { Metadata } from 'next';
-import { Header } from '@/components/header';
-import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
   title: 'Terms of Service - OptiPix',
@@ -19,24 +17,20 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5"></div>
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-          <div className="bg-card/50 backdrop-blur-sm rounded-xl border p-6 sm:p-8">
-            <h1 className="text-3xl font-bold mb-8">Terms of Service</h1>
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <h1 className="text-3xl font-medium sm:text-4xl mb-10">Terms of Service</h1>
             
-            <div className="prose prose-gray max-w-none space-y-6">
+            <div className="max-w-none space-y-10 leading-7">
               <section>
-                <h2 className="text-xl font-semibold mb-3">Last Updated: {new Date().toLocaleDateString()}</h2>
+                <p className="text-sm text-muted-foreground mb-4">Last updated: 1 December 2026</p>
                 <p className="text-muted-foreground">
-                  Welcome to OptiPix! These Terms of Service govern your use of our image processing tools. 
+                  These Terms of Service govern your use of our image processing tools. 
                   By using OptiPix, you agree to these terms.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Acceptance of Terms</h2>
+                <h2 className="text-lg font-medium mb-3">Acceptance of Terms</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• By accessing and using OptiPix, you accept and agree to be bound by these Terms of Service.</p>
                   <p>• If you do not agree to these terms, please do not use our services.</p>
@@ -45,18 +39,18 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Description of Service</h2>
+                <h2 className="text-lg font-medium mb-3">Description of Service</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• <strong>Image Compression:</strong> Reduce file sizes while maintaining quality.</p>
                   <p>• <strong>Format Conversion:</strong> Convert between different image formats.</p>
                   <p>• <strong>Image Editing:</strong> Crop, rotate, and apply filters to images.</p>
-                  <p>• <strong>Background Removal:</strong> Remove backgrounds from images using AI technology.</p>
+                  <p>• <strong>Background Removal:</strong> Remove backgrounds from images with a model that runs in your browser.</p>
                   <p>• <strong>Favicon Generation:</strong> Create favicon sets for websites and applications.</p>
                 </div>
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">User Responsibilities</h2>
+                <h2 className="text-lg font-medium mb-3">User Responsibilities</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• You must be at least 13 years old to use our services.</p>
                   <p>• You are responsible for the content you process through our tools.</p>
@@ -67,7 +61,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Prohibited Uses</h2>
+                <h2 className="text-lg font-medium mb-3">Prohibited Uses</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• Processing content that is illegal, harmful, threatening, abusive, or otherwise objectionable.</p>
                   <p>• Using our services to violate intellectual property rights.</p>
@@ -78,7 +72,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Intellectual Property</h2>
+                <h2 className="text-lg font-medium mb-3">Intellectual Property</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• <strong>Our Content:</strong> OptiPix and its original content are owned by us and protected by intellectual property laws.</p>
                   <p>• <strong>Your Content:</strong> You retain ownership of the images you process. We do not claim any rights to your content.</p>
@@ -88,17 +82,16 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Privacy and Data</h2>
+                <h2 className="text-lg font-medium mb-3">Privacy and Data</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• Your privacy is important to us. Please review our Privacy Policy for details on how we handle your data.</p>
-                  <p>• Most processing happens locally in your browser for maximum privacy.</p>
-                  <p>• Background removal uses a secure third-party API with no permanent storage.</p>
+                  <p>• All image processing, including background removal, happens in your browser. Your images are never uploaded.</p>
                   <p>• We do not sell, rent, or share your personal information with third parties for marketing purposes.</p>
                 </div>
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Service Availability</h2>
+                <h2 className="text-lg font-medium mb-3">Service Availability</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• We strive to maintain high availability but cannot guarantee 100% uptime.</p>
                   <p>• Services may be temporarily unavailable for maintenance, updates, or technical issues.</p>
@@ -108,7 +101,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Disclaimer of Warranties</h2>
+                <h2 className="text-lg font-medium mb-3">Disclaimer of Warranties</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• Our services are provided &quot;as is&quot; without any warranties, express or implied.</p>
                   <p>• We do not guarantee that our services will meet your specific requirements.</p>
@@ -118,7 +111,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Limitation of Liability</h2>
+                <h2 className="text-lg font-medium mb-3">Limitation of Liability</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, or consequential damages.</p>
                   <p>• Our total liability for any claims related to our services shall not exceed the amount you paid (if any) for using our services.</p>
@@ -127,14 +120,14 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Indemnification</h2>
+                <h2 className="text-lg font-medium mb-3">Indemnification</h2>
                 <p className="text-muted-foreground">
                   You agree to indemnify and hold us harmless from any claims, damages, or expenses arising from your use of our services or violation of these terms.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Termination</h2>
+                <h2 className="text-lg font-medium mb-3">Termination</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• We may terminate or suspend your access to our services at any time, for any reason.</p>
                   <p>• You may stop using our services at any time.</p>
@@ -143,14 +136,14 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Governing Law</h2>
+                <h2 className="text-lg font-medium mb-3">Governing Law</h2>
                 <p className="text-muted-foreground">
                   These Terms of Service shall be governed by and construed in accordance with the laws of the jurisdiction in which we operate, without regard to conflict of law principles.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Changes to Terms</h2>
+                <h2 className="text-lg font-medium mb-3">Changes to Terms</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>• We reserve the right to modify these terms at any time.</p>
                   <p>• Changes will be posted on this page with an updated date.</p>
@@ -159,17 +152,14 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold mb-3">Contact Information</h2>
+                <h2 className="text-lg font-medium mb-3">Contact Information</h2>
                 <div className="space-y-2 text-muted-foreground">
                   <p>If you have any questions about these Terms of Service, please contact us:</p>
-                  <p>• Email: info@dhakakalasmin.com.np</p>
+                  <p>• Email: <a className="text-foreground underline underline-offset-4" href="mailto:info@dhakalasmin.com.np">info@dhakalasmin.com.np</a></p>
                   <p>• We will respond to your inquiries within a reasonable time frame.</p>
                 </div>
               </section>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
   );
 }

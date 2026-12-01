@@ -411,13 +411,6 @@ export function ConversionProcessorOptimized() {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      <div className="space-y-1">
-        <h2 className="text-lg sm:text-xl font-semibold">Format Conversion</h2>
-        <p className="text-sm text-muted-foreground">
-          Convert your images to different formats with memory-safe batch processing.
-        </p>
-      </div>
-
       <Dropzone onDrop={onDrop} />
 
       {images.length > 0 && (
@@ -480,11 +473,11 @@ export function ConversionProcessorOptimized() {
           {/* File Size Stats */}
           <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
             <div className="flex flex-col gap-0.5">
-              <span className="text-muted-foreground">Original Size</span>
+              <span className="text-muted-foreground">Original size</span>
               <span className="font-medium">{formatFileSize(totalOriginalSize)}</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-muted-foreground">Converted Size</span>
+              <span className="text-muted-foreground">Converted size</span>
               <span className="font-medium">{formatFileSize(totalProcessedSize)}</span>
             </div>
           </div>
@@ -514,7 +507,7 @@ export function ConversionProcessorOptimized() {
               disabled={processing || pendingCount === 0}
               size="sm"
               className="shrink-0"
-              title="Convert & Download (Ctrl+Enter / ⌘+Enter)"
+              title="Convert and download (Ctrl+Enter / ⌘+Enter)"
             >
               {processing ? (
                 <span className="truncate max-w-[160px] sm:max-w-none">
@@ -524,7 +517,7 @@ export function ConversionProcessorOptimized() {
                 <>
                   <Download className="w-4 h-4 mr-2 shrink-0" />
                   <span className="hidden sm:inline">
-                    {selectedIds.size > 0 ? `Convert Selected (${selectedIds.size})` : pendingCount < images.length ? 'Convert Remaining' : 'Convert & Download'}
+                    {selectedIds.size > 0 ? `Convert Selected (${selectedIds.size})` : pendingCount < images.length ? 'Convert Remaining' : 'Convert and download'}
                   </span>
                   <span className="sm:hidden">
                     {selectedIds.size > 0 ? `Convert (${selectedIds.size})` : 'Convert'}

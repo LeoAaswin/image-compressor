@@ -33,7 +33,7 @@ export function SliderControl({
           {presets.map((p) => (
             <Button
               key={p.value}
-              variant={value === p.value ? 'default' : 'outline'}
+              variant={value === p.value ? 'selected' : 'outline'}
               size="sm"
               onClick={() => onChange(p.value)}
             >

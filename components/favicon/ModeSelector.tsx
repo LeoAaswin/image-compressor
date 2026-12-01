@@ -13,23 +13,23 @@ interface ModeSelectorProps {
 export function ModeSelector({ mode, onChange }: ModeSelectorProps) {
   return (
     <div className="space-y-3">
-      <Label className="text-sm font-medium">Generation Mode</Label>
+      <Label className="text-sm font-medium">Generation mode</Label>
       <div className="flex space-x-4">
         <Button
-          variant={mode === 'image' ? 'default' : 'outline'}
+          variant={mode === 'image' ? 'selected' : 'outline'}
           onClick={() => onChange('image')}
           className="flex-1"
         >
           <ImageIcon className="h-4 w-4 mr-2" />
-          From Image
+          From image
         </Button>
         <Button
-          variant={mode === 'text' ? 'default' : 'outline'}
+          variant={mode === 'text' ? 'selected' : 'outline'}
           onClick={() => onChange('text')}
           className="flex-1"
         >
           <Type className="h-4 w-4 mr-2" />
-          From Text
+          From text
         </Button>
       </div>
     </div>

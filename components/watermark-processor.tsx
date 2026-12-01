@@ -30,9 +30,9 @@ const POSITION_GRID: WatermarkPosition[][] = [
 ];
 
 const POSITION_NAMES: Record<WatermarkPosition, string> = {
-  tl: "Top Left",    tc: "Top Center",    tr: "Top Right",
-  ml: "Mid Left",    mc: "Center",        mr: "Mid Right",
-  bl: "Bottom Left", bc: "Bottom Center", br: "Bottom Right",
+  tl: "Top left",    tc: "Top center",    tr: "Top right",
+  ml: "Middle left",    mc: "Center",        mr: "Middle right",
+  bl: "Bottom left", bc: "Bottom center", br: "Bottom right",
 };
 
 // Percentage [left, top] for the preview dot — centered on those coords via -translate-x/y-1/2
@@ -267,7 +267,7 @@ export function WatermarkProcessor() {
       <div className="bg-card rounded-xl border p-5 space-y-5">
         {/* Type toggle */}
         <div className="space-y-2">
-          <Label className="text-sm font-semibold">Watermark Type</Label>
+          <Label className="text-sm font-semibold">Watermark type</Label>
           <div className="grid grid-cols-2 gap-2">
             {(["text", "image"] as const).map(t => (
               <button
@@ -275,7 +275,7 @@ export function WatermarkProcessor() {
                 onClick={() => setWatermarkType(t)}
                 className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg border text-sm font-medium transition-colors ${
                   watermarkType === t
-                    ? "bg-primary text-primary-foreground border-primary"
+                    ? "bg-secondary text-foreground border-foreground/30"
                     : "bg-muted/50 hover:bg-muted border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -290,7 +290,7 @@ export function WatermarkProcessor() {
         {watermarkType === "text" && (
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground">Watermark Text</Label>
+              <Label className="text-xs text-muted-foreground">Watermark text</Label>
               <Input
                 value={text}
                 onChange={e => setText(e.target.value)}
@@ -300,7 +300,7 @@ export function WatermarkProcessor() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label className="text-xs text-muted-foreground">Font Size ({fontSize}px)</Label>
+                <Label className="text-xs text-muted-foreground">Font size ({fontSize}px)</Label>
                 <Slider
                   value={[fontSize]}
                   onValueChange={v => setFontSize(v[0])}
@@ -326,7 +326,7 @@ export function WatermarkProcessor() {
         {/* Image watermark */}
         {watermarkType === "image" && (
           <div className="space-y-2">
-            <Label className="text-xs text-muted-foreground">Watermark Image</Label>
+            <Label className="text-xs text-muted-foreground">Watermark image</Label>
             <div className="flex items-center gap-3">
               <label className="cursor-pointer">
                 <span className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-sm bg-muted/50 hover:bg-muted transition-colors">
@@ -355,7 +355,7 @@ export function WatermarkProcessor() {
         <div className="space-y-2">
           <div className="flex justify-between">
             <Label className="text-xs text-muted-foreground">Opacity</Label>
-            <span className="text-sm font-semibold text-primary">{opacity}%</span>
+            <span className="font-mono text-sm tabular-nums text-muted-foreground">{opacity}%</span>
           </div>
           <Slider
             value={[opacity]}
@@ -368,7 +368,7 @@ export function WatermarkProcessor() {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label className="text-xs text-muted-foreground">Position</Label>
-            <span className="text-xs font-medium text-primary">{POSITION_NAMES[position]}</span>
+            <span className="text-xs text-muted-foreground">{POSITION_NAMES[position]}</span>
           </div>
           <div className="flex items-center gap-4">
             {/* 3×3 grid */}
@@ -380,7 +380,7 @@ export function WatermarkProcessor() {
                     onClick={() => setPosition(pos)}
                     className={`w-9 h-9 rounded-lg border text-xs font-semibold transition-colors ${
                       position === pos
-                        ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                        ? "bg-secondary text-foreground border-foreground/30"
                         : "bg-muted/50 hover:bg-muted border-border text-muted-foreground hover:text-foreground"
                     }`}
                     title={POSITION_NAMES[pos]}
@@ -394,7 +394,7 @@ export function WatermarkProcessor() {
             </div>
 
             {/* Mini preview */}
-            <div className="relative flex-1 h-[108px] rounded-xl border-2 border-dashed border-border bg-muted/30 overflow-hidden select-none">
+            <div className="relative flex-1 h-[108px] rounded-xl border border-dashed border-border bg-muted/30 overflow-hidden select-none">
               {/* Faint photo-like stripes */}
               <div
                 className="absolute inset-0 opacity-[0.07]"
@@ -402,10 +402,10 @@ export function WatermarkProcessor() {
               />
               {/* Watermark indicator */}
               <div
-                className="absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ease-out"
+                className="absolute -translate-x-1/2 -translate-y-1/2 transition-transform duration-200 ease-out"
                 style={{ left: POSITION_COORDS[position][0], top: POSITION_COORDS[position][1] }}
               >
-                <span className="inline-block bg-primary text-primary-foreground text-[9px] font-bold px-1.5 py-0.5 rounded shadow-md whitespace-nowrap leading-tight opacity-90">
+                <span className="inline-block bg-primary text-primary-foreground text-[9px] font-semibold px-1.5 py-0.5 rounded shadow-md whitespace-nowrap leading-tight opacity-90">
                   WM
                 </span>
               </div>
@@ -425,9 +425,9 @@ export function WatermarkProcessor() {
             <span className="font-semibold">{images.length} image{images.length > 1 ? "s" : ""} ready</span>
             <div className="flex gap-2 shrink-0">
               <ClearAllButton onConfirm={clearAll} disabled={processing} count={images.length} />
-              <Button size="sm" onClick={processAll} disabled={processing} title="Apply & Download (Ctrl+Enter / ⌘+Enter)">
+              <Button size="sm" onClick={processAll} disabled={processing} title="Apply and download (Ctrl+Enter / ⌘+Enter)">
                 <Download className="w-4 h-4 mr-1.5 shrink-0" />
-                <span className="hidden sm:inline">{processing ? "Applying..." : "Apply & Download"}</span>
+                <span className="hidden sm:inline">{processing ? "Applying..." : "Apply and download"}</span>
                 <span className="sm:hidden">{processing ? "Applying..." : "Apply"}</span>
               </Button>
             </div>

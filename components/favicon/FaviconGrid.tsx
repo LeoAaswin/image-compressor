@@ -31,10 +31,10 @@ export function FaviconGrid({
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <Label className="text-sm font-medium">Generated Favicons</Label>
+        <Label className="text-sm font-medium">Generated favicons</Label>
         <div className="space-x-2">
           <Button variant="outline" size="sm" onClick={onCopyHTML}>Copy HTML</Button>
-          <Button variant="outline" size="sm" onClick={onDownloadAll}>Download All</Button>
+          <Button variant="outline" size="sm" onClick={onDownloadAll}>Download all</Button>
         </div>
       </div>
 
