@@ -21,6 +21,9 @@ const host = process.env.NEXT_PUBLIC_MODEL_HOST || "https://models.dhakalasmin.c
 env.remoteHost = host.endsWith("/") ? host : `${host}/`;
 // transformers.js requests config.json at "main" despite `revision`, so pin every path to the uploaded revision
 env.remotePathTemplate = `{model}/resolve/${MODEL_REVISION}/`;
+// ONNX Runtime's .wasm files come from R2 too: they're too big for Pages (25 MiB limit) and the default is jsDelivr.
+// Upload a new folder when onnxruntime-web is upgraded (see next.config.js).
+if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = `${env.remoteHost}onnxruntime-web/${env.backends.onnx.versions?.web}/`;
 
 const post = (message: WorkerMessage) => self.postMessage(message);
 let segmenter: Promise<BackgroundRemovalPipeline> | null = null;
